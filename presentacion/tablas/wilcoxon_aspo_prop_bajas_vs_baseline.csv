@@ -1,0 +1,5 @@
+experimento,nivel,n_pares,dif_media_M,dif_mediana_M,gana_en,pierde_en,p_mejora,p_bilateral,p_minimo_posible,p_mejora_holm,p_bilateral_holm
+sin_covid_aspo,ensamble (1 par por primigenia),6,1.14,1.46,4,2,0.109375,0.21875,0.015625,0.21875,0.4375
+sin_covid_aspo,semilla (10 pares por primigenia),60,4.66,4.26,43,17,1.62199837968897e-05,3.24399675937226e-05,8.67361737988404e-19,3.24399675937793e-05,6.48799351874452e-05
+sin_baja_prop_bajas,ensamble (1 par por primigenia),6,2.55,3.12,5,1,0.15625,0.3125,0.015625,0.21875,0.4375
+sin_baja_prop_bajas,semilla (10 pares por primigenia),59,3.3,3.04,36,23,0.00644021837453066,0.0128804367490614,1.73472347597681e-18,0.00644021837453066,0.0128804367490614

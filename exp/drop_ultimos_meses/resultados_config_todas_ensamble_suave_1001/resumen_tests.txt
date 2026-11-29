@@ -1,0 +1,145 @@
+
+================ Ensamble con ganancia suavizada | config_todas ================
+Generado: 2026-11-29 02:38 | corridas: 40 
+Ventana de suavizado: 1001 envios | referencia: hasta_202104 
+Clave <experimento>
+           experimento n_meses n_corridas gan_suave_ens_M  sd_M envios auc_ens gan_suave_semilla_M min_total
+                <fctr>   <int>      <int>           <num> <num>  <num>   <num>               <num>     <num>
+1:        hasta_202104      28          6          497.52  1.52  12612 0.93044              490.75     615.1
+2:        hasta_202103      27          5          496.28  1.09  12967 0.92970              494.78     570.4
+3:        hasta_202102      26          5          495.81  1.27  12498 0.92793              494.29     546.7
+4:        hasta_202101      25          5          495.74  3.00  12440 0.92627              493.93     616.4
+5:        hasta_202012      24          3          487.94  5.00  11817 0.92447              486.63     449.2
+6:        hasta_202011      23          2          470.09  3.03  12036 0.92129              469.54     265.1
+7:        hasta_202010      22          2          474.63  3.88  11795 0.91882              468.20     284.2
+8:      sin_covid_aspo      18          6          498.66  1.24  10673 0.92976              495.41     539.8
+9: sin_baja_prop_bajas      15          6          500.07  3.03  10886 0.92780              494.03     328.5
+
+---- Wilcoxon vs hasta_202104 | ganancia_suave | nivel ensamble ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1:        hasta_202103       5            -0.68       1         4    0.938         1.000       0.188                1
+2:        hasta_202102       5            -1.15       2         3    0.906         1.000       0.312                1
+3:        hasta_202101       5            -1.22       2         3    0.781         1.000       0.625                1
+4:        hasta_202012       3            -9.13       0         3    1.000         1.000       0.250                1
+5:        hasta_202011       2           -27.38       0         2    1.000         1.000       0.500                1
+6:        hasta_202010       2           -22.84       0         2    1.000         1.000       0.500                1
+7:      sin_covid_aspo       6             1.14       4         2    0.109         0.875       0.219                1
+8: sin_baja_prop_bajas       6             2.55       5         1    0.156         1.000       0.313                1
+(diferencia_media en millones)
+
+---- Wilcoxon vs hasta_202104 | ganancia_suave | nivel semilla ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1:        hasta_202103      50             4.30      35        15 3.64e-04       0.00255    7.28e-04         3.64e-03
+2:        hasta_202102      50             3.80      34        16 1.18e-03       0.00708    2.36e-03         7.08e-03
+3:        hasta_202101      50             3.44      36        14 2.41e-03       0.01210    4.82e-03         9.64e-03
+4:        hasta_202012      30            -4.04       6        24 9.99e-01       1.00000    1.13e-03         4.53e-03
+5:        hasta_202011      20           -20.95       0        20 1.00e+00       1.00000    1.91e-06         1.53e-05
+6:        hasta_202010      20           -22.29       0        20 1.00e+00       1.00000    1.91e-06         1.53e-05
+7:      sin_covid_aspo      60             4.66      43        17 1.62e-05       0.00013    3.24e-05         1.95e-04
+8: sin_baja_prop_bajas      59             3.30      36        23 6.44e-03       0.02580    1.29e-02         1.29e-02
+(diferencia_media en millones)
+
+---- Wilcoxon vs hasta_202104 | ganancia_suave | nivel primigenia ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1:        hasta_202103       5             4.30       5         0   0.0312         0.219      0.0625            0.438
+2:        hasta_202102       5             3.80       5         0   0.0312         0.219      0.0625            0.438
+3:        hasta_202101       5             3.44       5         0   0.0312         0.219      0.0625            0.438
+4:        hasta_202012       3            -4.04       0         3   1.0000         1.000      0.2500            0.750
+5:        hasta_202011       2           -20.95       0         2   1.0000         1.000      0.5000            1.000
+6:        hasta_202010       2           -22.29       0         2   1.0000         1.000      0.5000            1.000
+7:      sin_covid_aspo       6             4.66       6         0   0.0156         0.125      0.0313            0.250
+8: sin_baja_prop_bajas       6             3.28       4         2   0.0781         0.313      0.1560            0.625
+(diferencia_media en millones)
+
+---- Wilcoxon vs hasta_202104 | ganancia_max | nivel ensamble ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1:        hasta_202103       5            -1.62       1         4    0.938         1.000      0.1880              1.0
+2:        hasta_202102       5            -1.86       0         5    1.000         1.000      0.0625              0.5
+3:        hasta_202101       5            -1.62       2         3    0.844         1.000      0.4380              1.0
+4:        hasta_202012       3           -10.20       0         3    1.000         1.000      0.2500              1.0
+5:        hasta_202011       2           -29.05       0         2    1.000         1.000      0.5000              1.0
+6:        hasta_202010       2           -23.44       0         2    1.000         1.000      0.5000              1.0
+7:      sin_covid_aspo       6             0.74       5         1    0.156         1.000      0.3130              1.0
+8: sin_baja_prop_bajas       6             2.32       5         1    0.109         0.875      0.2190              1.0
+(diferencia_media en millones)
+
+---- Wilcoxon vs hasta_202104 | ganancia_max | nivel semilla ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1:        hasta_202103      50             4.22      36        14 3.11e-04      2.17e-03    6.21e-04         2.49e-03
+2:        hasta_202102      50             3.65      35        15 1.32e-03      7.91e-03    2.64e-03         7.91e-03
+3:        hasta_202101      50             3.36      35        15 1.36e-03      7.91e-03    2.72e-03         7.91e-03
+4:        hasta_202012      30            -4.22       7        23 1.00e+00      1.00e+00    4.60e-04         2.30e-03
+5:        hasta_202011      20           -21.01       0        20 1.00e+00      1.00e+00    1.91e-06         1.53e-05
+6:        hasta_202010      20           -22.44       0        20 1.00e+00      1.00e+00    1.91e-06         1.53e-05
+7:      sin_covid_aspo      60             4.75      41        19 1.19e-05      9.53e-05    2.38e-05         1.43e-04
+8: sin_baja_prop_bajas      59             3.32      36        23 6.72e-03      2.69e-02    1.34e-02         1.34e-02
+(diferencia_media en millones)
+
+---- Wilcoxon vs hasta_202104 | ganancia_max | nivel primigenia ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1:        hasta_202103       5             4.22       5         0   0.0312         0.219      0.0625            0.438
+2:        hasta_202102       5             3.65       5         0   0.0312         0.219      0.0625            0.438
+3:        hasta_202101       5             3.36       5         0   0.0312         0.219      0.0625            0.438
+4:        hasta_202012       3            -4.22       0         3   1.0000         1.000      0.2500            0.750
+5:        hasta_202011       2           -21.01       0         2   1.0000         1.000      0.5000            1.000
+6:        hasta_202010       2           -22.44       0         2   1.0000         1.000      0.5000            1.000
+7:      sin_covid_aspo       6             4.75       6         0   0.0156         0.125      0.0313            0.250
+8: sin_baja_prop_bajas       6             3.29       5         1   0.0313         0.219      0.0625            0.438
+(diferencia_media en millones)
+
+---- Wilcoxon vs hasta_202104 | auc | nivel ensamble ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1:        hasta_202103       5        -0.000677       1         4    0.969             1      0.1250            0.500
+2:        hasta_202102       5        -0.002450       0         5    1.000             1      0.0625            0.375
+3:        hasta_202101       5        -0.004100       0         5    1.000             1      0.0625            0.375
+4:        hasta_202012       3        -0.005690       0         3    1.000             1      0.2500            0.750
+5:        hasta_202011       2        -0.008720       0         2    1.000             1      0.5000            1.000
+6:        hasta_202010       2        -0.011200       0         2    1.000             1      0.5000            1.000
+7:      sin_covid_aspo       6        -0.000684       0         6    1.000             1      0.0313            0.250
+8: sin_baja_prop_bajas       6        -0.002650       0         6    1.000             1      0.0313            0.250
+
+---- Wilcoxon vs hasta_202104 | auc | nivel semilla ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1:        hasta_202103      50        -0.000609      11        39        1             1    4.92e-07         1.48e-06
+2:        hasta_202102      50        -0.002370       0        50        1             1    7.79e-10         4.67e-09
+3:        hasta_202101      50        -0.004000       0        50        1             1    7.79e-10         4.67e-09
+4:        hasta_202012      30        -0.005600       0        30        1             1    1.86e-09         7.45e-09
+5:        hasta_202011      20        -0.008620       0        20        1             1    1.91e-06         3.81e-06
+6:        hasta_202010      20        -0.011100       0        20        1             1    1.91e-06         3.81e-06
+7:      sin_covid_aspo      60        -0.000764       4        56        1             1    1.70e-10         1.19e-09
+8: sin_baja_prop_bajas      59        -0.002790       0        59        1             1    2.45e-11         1.96e-10
+
+---- Wilcoxon vs hasta_202104 | auc | nivel primigenia ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1:        hasta_202103       5        -0.000609       1         4    0.969             1      0.1250            0.500
+2:        hasta_202102       5        -0.002370       0         5    1.000             1      0.0625            0.375
+3:        hasta_202101       5        -0.004000       0         5    1.000             1      0.0625            0.375
+4:        hasta_202012       3        -0.005600       0         3    1.000             1      0.2500            0.750
+5:        hasta_202011       2        -0.008620       0         2    1.000             1      0.5000            1.000
+6:        hasta_202010       2        -0.011100       0         2    1.000             1      0.5000            1.000
+7:      sin_covid_aspo       6        -0.000764       0         6    1.000             1      0.0313            0.250
+8: sin_baja_prop_bajas       6        -0.002790       0         6    1.000             1      0.0313            0.250
+
+---- Friedman global ----
+          metrica      nivel n_experimentos n_bloques  p_valor significativo_05
+           <char>     <char>          <int>     <int>    <num>           <lgcl>
+1: ganancia_suave   ensamble              9         2 6.32e-02            FALSE
+2:   ganancia_max   ensamble              9         2 6.89e-02            FALSE
+3:            auc   ensamble              9         2 5.07e-02            FALSE
+4: ganancia_suave    semilla              9        20 2.06e-19             TRUE
+5:   ganancia_max    semilla              9        20 4.89e-19             TRUE
+6:            auc    semilla              9        20 1.99e-29             TRUE
+7: ganancia_suave primigenia              9         2 5.79e-02            FALSE
+8:   ganancia_max primigenia              9         2 5.79e-02            FALSE
+9:            auc primigenia              9         2 4.64e-02             TRUE
+Resultados en /Users/tahiel/Documents/Competencia2/experimentos_meses/exp/drop_ultimos_meses/resultados_config_todas_ensamble_suave_1001 
+

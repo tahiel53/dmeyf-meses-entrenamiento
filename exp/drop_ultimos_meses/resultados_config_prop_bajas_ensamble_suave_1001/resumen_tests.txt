@@ -1,0 +1,75 @@
+
+================ Ensamble con ganancia suavizada | config_prop_bajas ================
+Generado: 2026-11-29 02:38 | corridas: 12 
+Ventana de suavizado: 1001 envios | referencia: hasta_202104 
+Clave <experimento>
+           experimento n_meses n_corridas gan_suave_ens_M  sd_M envios auc_ens gan_suave_semilla_M min_total
+                <fctr>   <int>      <int>           <num> <num>  <num>   <num>               <num>     <num>
+1:        hasta_202104      28          6          497.52  1.52  12612 0.93044              490.75     615.1
+2: sin_baja_prop_bajas      15          6          500.07  3.03  10886 0.92780              494.03     328.5
+
+---- Wilcoxon vs hasta_202104 | ganancia_suave | nivel ensamble ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1: sin_baja_prop_bajas       6             2.55       5         1    0.156         0.156       0.313            0.313
+(diferencia_media en millones)
+
+---- Wilcoxon vs hasta_202104 | ganancia_suave | nivel semilla ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1: sin_baja_prop_bajas      59              3.3      36        23  0.00644       0.00644      0.0129           0.0129
+(diferencia_media en millones)
+
+---- Wilcoxon vs hasta_202104 | ganancia_suave | nivel primigenia ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1: sin_baja_prop_bajas       6             3.28       4         2   0.0781        0.0781       0.156            0.156
+(diferencia_media en millones)
+
+---- Wilcoxon vs hasta_202104 | ganancia_max | nivel ensamble ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1: sin_baja_prop_bajas       6             2.32       5         1    0.109         0.109       0.219            0.219
+(diferencia_media en millones)
+
+---- Wilcoxon vs hasta_202104 | ganancia_max | nivel semilla ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1: sin_baja_prop_bajas      59             3.32      36        23  0.00672       0.00672      0.0134           0.0134
+(diferencia_media en millones)
+
+---- Wilcoxon vs hasta_202104 | ganancia_max | nivel primigenia ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1: sin_baja_prop_bajas       6             3.29       5         1   0.0313        0.0313      0.0625           0.0625
+(diferencia_media en millones)
+
+---- Wilcoxon vs hasta_202104 | auc | nivel ensamble ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1: sin_baja_prop_bajas       6         -0.00265       0         6        1             1      0.0313           0.0313
+
+---- Wilcoxon vs hasta_202104 | auc | nivel semilla ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1: sin_baja_prop_bajas      59         -0.00279       0        59        1             1    2.45e-11         2.45e-11
+
+---- Wilcoxon vs hasta_202104 | auc | nivel primigenia ----
+           experimento n_pares diferencia_media gana_en pierde_en p_mejora p_mejora_holm p_bilateral p_bilateral_holm
+                <char>   <int>            <num>   <int>     <int>    <num>         <num>       <num>            <num>
+1: sin_baja_prop_bajas       6         -0.00279       0         6        1             1      0.0313           0.0313
+
+---- Friedman global ----
+          metrica      nivel n_experimentos n_bloques  p_valor significativo_05
+           <char>     <char>          <int>     <int>    <num>           <lgcl>
+1: ganancia_suave   ensamble              2         6 1.02e-01            FALSE
+2:   ganancia_max   ensamble              2         6 1.02e-01            FALSE
+3:            auc   ensamble              2         6 1.43e-02             TRUE
+4: ganancia_suave    semilla              2        59 9.06e-02            FALSE
+5:   ganancia_max    semilla              2        59 9.06e-02            FALSE
+6:            auc    semilla              2        59 1.58e-14             TRUE
+7: ganancia_suave primigenia              2         6 4.14e-01            FALSE
+8:   ganancia_max primigenia              2         6 1.02e-01            FALSE
+9:            auc primigenia              2         6 1.43e-02             TRUE
+Resultados en /Users/tahiel/Documents/Competencia2/experimentos_meses/exp/drop_ultimos_meses/resultados_config_prop_bajas_ensamble_suave_1001 
+

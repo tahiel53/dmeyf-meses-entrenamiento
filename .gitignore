@@ -1,0 +1,21 @@
+# dataset de la competencia y dataset base (se arman solos)
+datasets/*
+!datasets/LEEME.md
+exp/drop_ultimos_meses/dataset_base.fst
+exp/drop_ultimos_meses/dataset_base_info.rds
+exp/drop_ultimos_meses/data_quality_correcciones.csv
+
+# predicciones y checkpoints de cada corrida (pesados: van en Drive)
+exp/**/prob_future_por_semilla.rds
+exp/**/semilla_*.rds
+exp/**/BO_cache.rds
+exp/**/BO_log_*.txt
+*.tmp
+
+# logs de cada maquina
+exp/output_*.log
+exp/drop_ultimos_meses/log_*.txt
+
+.DS_Store
+.ipynb_checkpoints/
+.Rhistory

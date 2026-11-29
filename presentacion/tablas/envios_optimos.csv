@@ -1,0 +1,7 @@
+experimento,etiqueta,primigenias,envios_optimos,ganancia_max_curva_media_M,envios_optimos_por_primigenia_media,envios_min,envios_max
+hasta_202104,Baseline,5,12725,496.11,12612,12089,13161
+hasta_202103,hasta 202103,5,12825,495.28,12967,12154,13550
+hasta_202102,hasta 202102,5,12450,494.41,12498,11527,13628
+hasta_202101,hasta 202101,5,12425,495.43,12440,12010,12780
+sin_covid_aspo,Sin ASPO,6,9850,496.5,10673,9698,12340
+sin_baja_prop_bajas,Sin baja prop. bajas,6,11425,499.35,10886,9358,11954

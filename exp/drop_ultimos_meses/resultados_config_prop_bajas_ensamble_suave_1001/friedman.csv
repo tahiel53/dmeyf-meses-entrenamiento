@@ -1,0 +1,10 @@
+metrica,nivel,n_experimentos,n_bloques,chi_cuadrado,gl,p_valor,significativo_05
+ganancia_suave,ensamble,2,6,2.66666666666667,1,0.102470434859749,FALSE
+ganancia_max,ensamble,2,6,2.66666666666667,1,0.102470434859749,FALSE
+auc,ensamble,2,6,6,1,0.0143058784354296,TRUE
+ganancia_suave,semilla,2,59,2.86440677966102,1,0.0905590926654322,FALSE
+ganancia_max,semilla,2,59,2.86440677966102,1,0.0905590926654322,FALSE
+auc,semilla,2,59,59,1,1.57671966567281e-14,TRUE
+ganancia_suave,primigenia,2,6,0.666666666666667,1,0.414216178242525,FALSE
+ganancia_max,primigenia,2,6,2.66666666666667,1,0.102470434859749,FALSE
+auc,primigenia,2,6,6,1,0.0143058784354296,TRUE

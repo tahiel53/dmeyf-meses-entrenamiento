@@ -1,0 +1,111 @@
+# =============================================================================
+# TODOS los experimentos con la semilla primigenia 370061 (9 corridas)
+#
+# Cada corrida (experimento x semilla primigenia) es el baseline completo
+# (BO de 12 evaluaciones + 10 modelos finales) cambiando solo los meses de entrenamiento.
+# Todas las corridas se guardan en exp/drop_ultimos_meses/corridas/ y se reutilizan
+# entre configs: correr un config por primigenia (en paralelo) y despues
+# config_todas.yaml o config_prop_bajas.yaml no rehace nada.
+#
+# Correr con:  Rscript experimentos.R config_p370061.yaml   (o ../correr_p370061.sh)
+# =============================================================================
+
+directorios:
+  datasets: "../datasets"   # carpeta con competencia_02_crudo.csv (o competencia_02.csv ya con la clase)
+  exp: "../exp"             # carpeta donde se guardan los resultados (debe existir)
+
+experimentos:
+  nombre: "drop_ultimos_meses"   # subcarpeta de exp/ donde quedan las corridas
+  importancia: FALSE              # TRUE para guardar la importancia de variables de cada modelo (mas lento)
+
+  # Una BO + 'semillas_finales' modelos finales por cada semilla primigenia.
+  # Con varias primigenias se puede hacer el test de Wilcoxon entre experimentos.
+  semillas_primigenias: [370061]
+
+  # Meses de entrenamiento de referencia (los del baseline).
+  meses_train: [201901, 201902, 201903, 201904, 201905, 201906, 201907, 201908, 201909, 201910, 201911, 201912,
+                202001, 202002, 202003, 202004, 202005, 202006, 202007, 202008, 202009, 202010, 202011, 202012,
+                202101, 202102, 202103, 202104]
+
+  # Experimento contra el que se comparan todos los demas en el test de Wilcoxon
+  # (tiene que ser uno de los nombres de la lista de abajo).
+  referencia: hasta_202104
+
+  # Experimentos. Cada uno entrena con meses_train menos los meses de "quitar".
+  # (Alternativa: en vez de "quitar", poner "meses: [...]" con la lista exacta de meses.)
+  # El nombre se usa para las carpetas y las tablas: tiene que ser unico.
+  lista:
+    - nombre: hasta_202104          # = baseline
+      quitar: []
+    - nombre: hasta_202103
+      quitar: [202104]
+    - nombre: hasta_202102
+      quitar: [202103, 202104]
+    - nombre: hasta_202101
+      quitar: [202102, 202103, 202104]
+    - nombre: hasta_202012
+      quitar: [202101, 202102, 202103, 202104]
+    - nombre: hasta_202011
+      quitar: [202012, 202101, 202102, 202103, 202104]
+    - nombre: hasta_202010
+      quitar: [202011, 202012, 202101, 202102, 202103, 202104]
+    - nombre: sin_covid_aspo        # sin 202003 a 202012
+      quitar: [202003, 202004, 202005, 202006, 202007, 202008, 202009, 202010, 202011, 202012]
+    - nombre: sin_baja_prop_bajas   # sin 202002 a 202102
+      quitar: [202002, 202003, 202004, 202005, 202006, 202007, 202008, 202009, 202010, 202011, 202012, 202101, 202102]
+
+# =============================================================================
+# PARAMETROS DEL BASELINE
+# No cambiarlos si se quiere comparar contra el baseline: son los de la
+# diapositiva "Baseline" (iguales a ../baseline/config.yaml).
+# =============================================================================
+
+training:
+  future: [202106]          # mes de testing
+  undersampling: 0.1        # proporcion de CONTINUA que se conserva (BO y modelos finales)
+  training_pct: 70          # % de los meses de entrenamiento para entrenar en la BO (el 30% restante valida)
+  semillas_finales: 10      # modelos finales por semilla primigenia (sus semillas se sortean a partir de la primigenia)
+  cortes: !expr seq(from = 9000, to = 15000, by = 500)   # cantidades de envios donde se reporta la ganancia
+  campos_excluidos: ["numero_de_cliente", "foto_mes", "clase_ternaria"]   # sin data quality ni lags/deltas
+
+bayesian:
+  init: 12                  # evaluaciones al azar del diseno inicial (mlr3mbo usa 4 x 3 hiperparametros = 12)
+  iteraciones: 0            # iteraciones bayesianas despues del diseno inicial (baseline: 0 -> 12 evaluaciones en total)
+
+lgbm:
+  hs:                       # hiperparametros que optimiza la BO y sus bordes
+    num_iterations: !expr paradox::p_int(lower = 64, upper = 4096)
+    num_leaves: !expr paradox::p_int(lower = 16, upper = 2048)
+    min_sum_hessian_in_leaf: !expr paradox::p_dbl(lower = 1e-06, upper = 0.1)
+  fijos:                    # parametros fijos de LightGBM (los de la BO pisan num_iterations, num_leaves y min_sum_hessian_in_leaf)
+    boosting: "gbdt"
+    objective: "binary"
+    metric: "auc"
+    feature_pre_filter: FALSE
+    first_metric_only: FALSE
+    boost_from_average: TRUE
+    force_row_wise: TRUE
+    deterministic: TRUE
+    verbosity: -100
+    max_depth : -1
+    min_gain_to_split : 0
+    lambda_l1 : 0.0
+    lambda_l2 : 0.0
+    max_bin : 31
+    bagging_fraction : 1.0
+    pos_bagging_fraction : 1.0
+    neg_bagging_fraction : 1.0
+    is_unbalance : FALSE
+    scale_pos_weight : 1.0
+    drop_rate : 0.1         # drop_rate, max_drop y skip_drop solo aplican con boosting "dart":
+    max_drop : 50           # con "gbdt" LightGBM los ignora. Se dejan para que los parametros
+    skip_drop : 0.5         # sean identicos a los del baseline.
+    extra_trees : FALSE
+    early_stopping : 0
+    min_data_in_leaf : 0
+    feature_fraction : 0.50
+    feature_fraction_bynode : 0.20
+    learning_rate : 0.005
+    num_iterations : 20000
+    num_leaves : 1024
+    min_sum_hessian_in_leaf : 1.0e-06
