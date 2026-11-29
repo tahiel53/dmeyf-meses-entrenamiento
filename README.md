@@ -1,8 +1,8 @@
 # Sacar meses de entrenamiento — Grupo B (Competencia 2)
 
-**Pregunta:** ¿sacar meses del entrenamiento mejora la ganancia, o la mantiene con menos cómputo?
+**Pregunta:** ¿sacar meses del entrenamiento mejora la ganancia?
 
-Cada experimento es **el baseline completo** (data quality, lags y deltas, partición 70/30,
+Cada experimento es **el baseline de la materia** (data quality, lags y deltas, partición 70/30,
 undersampling 0,1, BO de 12 evaluaciones, 10 modelos finales) en el que solo cambian los meses
 de entrenamiento. Siempre se predice **202106**. Cada experimento se corre con **6 semillas primigenias**,
 y en cada una el ensamble promedia **10 modelos**. La métrica es la ganancia máxima de la curva
@@ -74,8 +74,7 @@ y modelo por modelo.
 
 **Requisitos:** R ≥ 4.3. `experimentos.R` instala solo los paquetes que le falten (`data.table`, `R.utils`,
 `rlist`, `bbotk`, `mlr3`, `mlr3mbo`, `mlr3learners`, `DiceKriging`, `lightgbm`, `fst`, `yaml`, `jsonlite`).
-Para los gráficos: `ggplot2`, `ggrepel` y `scales`. Hace falta una máquina de 128 GB de RAM; nosotros
-usamos VMs de 4 a 12 CPUs.
+Para los gráficos: `ggplot2`, `ggrepel` y `scales`. Usamos VMs de 128 GB de RAM y de 4 a 12 CPUs.
 
 1. Poner el dataset de la competencia en `datasets/`: `competencia_02_crudo.csv`, o `competencia_02.csv`
    si ya tiene `clase_ternaria`. La primera vez se arma `exp/drop_ultimos_meses/dataset_base.fst`
@@ -88,7 +87,7 @@ usamos VMs de 4 a 12 CPUs.
    ./correr_p370009.sh     # por ejemplo un bucket montado)
    ...
    ./correr_todas.sh       # o todo en una sola máquina, una corrida detrás de otra
-   ./correr_prop_bajas.sh  # o solo el resultado principal: baseline vs sin baja prop. bajas
+   ./correr_prop_bajas.sh  # o solo el resultado mas revelador: baseline vs sin baja prop. bajas
    ```
 
    Cada script corre en segundo plano y dice dónde ver el avance (`tail -f exp/output_*.log`).
@@ -133,5 +132,5 @@ corrida. Para eso alcanza con `datasets/competencia_02.csv`, que trae la clase: 
 el dataset base.
 
 No llegamos a correr todas las corridas por falta de tiempo: `hasta_202012`, `hasta_202011` y
-`hasta_202010` tienen 2 o 3 primigenias, y `hasta_202103`, `hasta_202102` y `hasta_202101` tienen 5.
+`hasta_202010` tienen 2 o 3 primigenias (con eso ya se observa que empeora con respecto al baseline), y `hasta_202103`, `hasta_202102` y `hasta_202101` tienen 5.
 Los scripts corren todo.
